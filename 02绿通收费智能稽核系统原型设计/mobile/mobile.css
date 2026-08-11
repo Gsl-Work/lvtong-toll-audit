@@ -1,0 +1,117 @@
+/* 移动端（快快绿通车查验端）—— 手机外壳 + 底部 Tab */
+body { display: grid; place-items: center; min-height: 100vh; background: #e9edf3; padding: 20px; }
+
+.phone {
+  width: 390px; height: 844px; background: #f4f6fa; border-radius: 44px;
+  box-shadow: 0 20px 60px rgba(16,24,40,.28); position: relative;
+  border: 10px solid #11161d; overflow: hidden; display: flex; flex-direction: column;
+}
+.phone__notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 150px; height: 26px; background: #11161d; border-radius: 0 0 16px 16px; z-index: 30;
+}
+.phone__statusbar {
+  height: 44px; padding: 14px 26px 0; display: flex; justify-content: space-between;
+  align-items: center; font-size: 13px; font-weight: 600; color: #1f2733; background: #fff;
+}
+.phone__sb-right { letter-spacing: -1px; }
+
+.m-topbar { flex: 0 0 52px; }
+.m-topbar-inner {
+  height: 52px; background: var(--c-primary); color: #fff;
+  display: flex; align-items: center; padding: 0 16px; font-size: 17px; font-weight: 700; gap: 10px;
+}
+.m-topbar-inner .ic { width: 20px; height: 20px; }
+.m-topbar-inner .spacer { flex: 1; }
+.m-topbar-inner .act { font-size: 13px; font-weight: 500; opacity: .95; }
+
+.m-content { flex: 1; overflow-y: auto; padding: 14px; -webkit-overflow-scrolling: touch; }
+.m-content::-webkit-scrollbar { width: 0; }
+
+.m-tabbar {
+  height: 60px; flex: 0 0 60px; background: #fff; border-top: 1px solid var(--c-border);
+  display: flex; padding-bottom: 4px;
+}
+.m-tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 11px; color: var(--c-text-3); cursor: pointer;
+}
+.m-tab .ic { width: 22px; height: 22px; }
+.m-tab.is-active { color: var(--c-primary); }
+.m-tab.is-active .ic { filter: drop-shadow(0 2px 4px rgba(24,160,88,.4)); }
+
+/* 移动卡片（更紧凑） */
+.m-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-1); }
+.m-card__h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.m-card__t { font-size: 15px; font-weight: 700; }
+.m-sub { color: var(--c-text-3); font-size: 12px; }
+
+/* 车辆卡片 */
+.veh {
+  background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-1);
+  display: flex; gap: 12px; align-items: center; cursor: pointer; transition: .15s;
+}
+.veh:active { transform: scale(.98); }
+.veh__pic { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg,#dfe6ee,#cdd6e0);
+  display: grid; place-items: center; color: #8593a3; flex: 0 0 56px; }
+.veh__main { flex: 1; min-width: 0; }
+.veh__plate { font-weight: 700; font-size: 15px; font-family: var(--mono); }
+.veh__info { color: var(--c-text-2); font-size: 12.5px; margin-top: 2px; }
+.veh__go { color: var(--c-text-3); }
+
+/* 大按钮（移动端） */
+.m-btn {
+  width: 100%; padding: 13px; border-radius: 12px; border: 0; font-size: 15px; font-weight: 700;
+  background: var(--c-primary); color: #fff; cursor: pointer; font-family: inherit;
+}
+.m-btn:active { background: var(--c-primary-7); }
+.m-btn--ghost { background: #eef1f5; color: var(--c-text); }
+.m-btn--danger { background: var(--c-danger); }
+
+/* 照片网格 */
+.photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.photo-grid .ph {
+  aspect-ratio: 1; border-radius: 10px; background: linear-gradient(135deg,#e3e9f0,#cfd8e2);
+  display: grid; place-items: center; color: #7b8794; font-size: 11px; position: relative;
+}
+.photo-grid .ph.add { border: 2px dashed var(--c-border-strong); background: #fafbfc; color: var(--c-text-3); }
+
+/* 结论选择 */
+.concl { display: flex; gap: 8px; }
+.concl .opt { flex: 1; text-align: center; padding: 11px 0; border-radius: 10px; border: 1.5px solid var(--c-border);
+  font-weight: 600; font-size: 13.5px; color: var(--c-text-2); cursor: pointer; background: #fff; }
+.concl .opt.ok.is-on { border-color: var(--c-success); color: var(--c-success); background: #e3f6ea; }
+.concl .opt.pend.is-on { border-color: var(--c-warning); color: #9a6500; background: #fdf0d5; }
+.concl .opt.ng.is-on { border-color: var(--c-danger); color: var(--c-danger); background: #fce8ea; }
+
+/* 步骤条（移动） */
+.m-steps { display: flex; margin: 4px 0 12px; }
+.m-steps .s { flex: 1; text-align: center; font-size: 11px; color: var(--c-text-3); position: relative; }
+.m-steps .s .d { width: 22px; height: 22px; border-radius: 50%; background: #eef1f5; color: var(--c-text-3);
+  display: grid; place-items: center; margin: 0 auto 4px; font-size: 11px; font-weight: 700; }
+.m-steps .s.on .d { background: var(--c-primary); color: #fff; }
+.m-steps .s.done .d { background: var(--c-primary-6); color: #fff; }
+
+/* 统计小格 */
+.m-stat-row { display: flex; gap: 8px; }
+.m-stat { flex: 1; background: #f4f6fa; border-radius: 12px; padding: 12px 8px; text-align: center; }
+.m-stat .v { font-size: 20px; font-weight: 800; }
+.m-stat .l { font-size: 11px; color: var(--c-text-3); margin-top: 2px; }
+
+/* 个人中心 */
+.m-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#36ad6a,#0e8a4b); color: #fff;
+  display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.m-menu { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-1); }
+.m-menu .mi { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--c-border); font-size: 14px; }
+.m-menu .mi:last-child { border: 0; }
+.m-menu .mi .ic { width: 20px; height: 20px; color: var(--c-text-2); }
+.m-menu .mi .arrow { margin-left: auto; color: var(--c-text-3); }
+
+/* AI 预填提示 */
+.ai-tip { background: var(--c-primary-1); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--c-primary-7); display: flex; gap: 8px; align-items: flex-start; }
+.ai-tip .ic { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+
+/* 交班卡 */
+.hand-item { background: #fff7f0; border: 1px solid #fde3c8; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.hand-item .t { font-weight: 600; font-size: 13.5px; }
+.hand-item .d { color: var(--c-text-2); font-size: 12.5px; margin-top: 2px; }

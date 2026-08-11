@@ -1,0 +1,47 @@
+/* 管理端 微调样式（其余通用组件见 base.css） */
+.sidebar__brand .logo svg { width: 18px; height: 18px; }
+.topbar__title .ic { width: 20px; height: 20px; color: var(--c-primary); vertical-align: -4px; margin-right: 8px; }
+
+/* KPI 行 */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1200px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+
+/* 地图占位 */
+.geo { width: 100%; height: 320px; border-radius: var(--r-md); background:
+  radial-gradient(circle at 30% 30%, #eaf4ee, #f4f6fa 60%);
+  border: 1px solid var(--c-border); position: relative; overflow: hidden; }
+.geo .pin { position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c-danger); box-shadow: 0 0 0 4px rgba(227,77,89,.2); }
+.geo .pin::after { content: attr(data-t); position: absolute; left: 16px; top: -4px; font-size: 11px;
+  background: #fff; padding: 1px 6px; border-radius: 4px; box-shadow: var(--shadow-1); white-space: nowrap; }
+
+/* 报表目录 */
+.report-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.report-card { border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 14px; cursor: pointer; transition: .15s; background:#fff;}
+.report-card:hover { border-color: var(--c-primary); box-shadow: var(--shadow-1); transform: translateY(-1px); }
+.report-card .no { font-family: var(--mono); color: var(--c-primary); font-weight: 700; font-size: 13px; }
+.report-card .nm { font-weight: 600; margin: 4px 0 8px; }
+.report-card .meta { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 查验详情 */
+.detail-row { display: flex; padding: 9px 0; border-bottom: 1px dashed var(--c-border); }
+.detail-row:last-child { border: 0; }
+.detail-row .k { width: 110px; color: var(--c-text-2); flex: 0 0 110px; }
+.detail-row .v { flex: 1; }
+.evidence { display: flex; gap: 8px; }
+.evidence .ph { width: 84px; height: 64px; border-radius: 6px; background: linear-gradient(135deg,#dfe6ee,#cdd6e0);
+  display: grid; place-items: center; color:#8593a3; font-size: 11px; }
+
+/* 模型卡 */
+.model-card { border:1px solid var(--c-border); border-radius: var(--r-md); padding:16px; background:#fff;}
+.model-card .acc { font-size: 26px; font-weight: 700; }
+
+/* 车辆画像 · 子菜单 */
+.nav-parent { cursor: pointer; }
+.nav-parent .nav-caret { margin-left: auto; width: 14px; height: 14px; color: var(--c-text-3); transition: transform .15s; transform: rotate(0deg); }
+.nav-parent.is-open .nav-caret { transform: rotate(90deg); }
+.nav-children { display: none; }
+.nav-children.is-open { display: block; }
+.nav-item--child { padding-left: 40px; font-size: 13px; }
+.nav-item--child .ic { width: 16px; height: 16px; opacity: .85; }
+.nav-item--child.is-active { background: linear-gradient(90deg, rgba(24,160,88,.12), transparent); color: var(--c-primary); font-weight: 600; }

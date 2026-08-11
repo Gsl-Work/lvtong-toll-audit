@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>绿通收费智能稽查系统 · 数据可视化中心</title>
+  <link rel="stylesheet" href="shared/base.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body.screen {
+      margin: 0; min-height: 100vh; color: #e6edf3;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(24,160,88,.20), transparent 60%),
+                  radial-gradient(900px 500px at 0% 110%, rgba(32,128,240,.18), transparent 55%),
+                  linear-gradient(160deg, #0b1220 0%, #0e1626 55%, #0a1018 100%);
+      font-family: var(--font);
+    }
+    .scr-head {
+      display: flex; align-items: center; gap: 16px; padding: 18px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(8,12,20,.55); backdrop-filter: blur(6px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .scr-brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: .5px; }
+    .scr-brand .leaf { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #36ad6a, #0e8a4b); color: #fff; }
+    .scr-brand .sub { font-size: 12px; color: #8b97a6; font-weight: 500; margin-left: 2px; }
+    .scr-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+    .scr-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px;
+      background: linear-gradient(135deg, #18a058, #0e8a4b); color: #fff; font-weight: 700; font-size: 13.5px;
+      text-decoration: none; box-shadow: 0 6px 18px rgba(24,160,88,.35); }
+    .scr-cta:hover { filter: brightness(1.08); }
+    #clk { font-size: 13px; color: #8b97a6; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 26px 28px 48px; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .kpi {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10); border-radius: 14px; padding: 18px 20px; position: relative; overflow: hidden;
+    }
+    .kpi::after { content: ""; position: absolute; right: -18px; top: -18px; width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(24,160,88,.18); }
+    .kpi .lab { color: #9aa7b4; font-size: 13px; }
+    .kpi .val { font-size: 30px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -.5px; }
+    .kpi .val small { font-size: 14px; font-weight: 500; color: #8b97a6; margin-left: 3px; }
+    .kpi .delta { font-size: 12.5px; color: #36ad6a; }
+    .kpi .ic { position: absolute; right: 14px; bottom: 12px; width: 24px; height: 24px; color: #36ad6a; opacity: .9; }
+    .kpi.warn .ic { color: #f0a020; } .kpi.warn::after { background: rgba(240,160,32,.18); }
+    .kpi.info .ic { color: #2080f0; } .kpi.info::after { background: rgba(32,128,240,.18); }
+    .kpi.danger .ic { color: #e34d59; } .kpi.danger::after { background: rgba(227,77,89,.18); }
+
+    .scr-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10); border-radius: 14px; padding: 16px 18px 10px;
+    }
+    .panel .ph { display: flex; align-items: center; gap: 8px; color: #cdd6e0; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .panel .ph .dot { width: 8px; height: 8px; border-radius: 50%; background: #36ad6a; box-shadow: 0 0 0 4px rgba(54,173,106,.18); }
+    .col-8 { grid-column: span 8; } .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    @media (max-width: 980px) { .col-8,.col-4,.col-6 { grid-column: span 12; } .kpi-strip { grid-template-columns: repeat(2,1fr); } }
+
+    .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+    .ecard { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); border-radius: 14px;
+      padding: 22px 22px; text-decoration: none; color: inherit; transition: .18s; }
+    .ecard:hover { transform: translateY(-4px); border-color: rgba(54,173,106,.6); background: rgba(54,173,106,.08); }
+    .ecard .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+    .ecard h3 { margin: 0 0 6px; font-size: 17px; color: #eaf1f8; }
+    .ecard .d { color: #9aa7b4; font-size: 13px; min-height: 38px; }
+    .ecard .tag { margin-top: 12px; display: inline-flex; gap: 6px; color: #36ad6a; font-weight: 600; font-size: 13px; }
+    .ec1 .ico { background: rgba(24,160,88,.18); color: #36ad6a; }
+    .ec2 .ico { background: rgba(32,128,240,.18); color: #4c9bf5; }
+    .ec3 .ico { background: rgba(240,160,32,.18); color: #f0a020; }
+    .foot { text-align: center; color: #6b7686; font-size: 12px; margin-top: 34px; }
+  </style>
+</head>
+<body class="screen">
+  <header class="scr-head">
+    <div class="scr-brand">
+      <span class="leaf" data-icon="leaf"></span>
+      <span>绿通收费智能稽查系统<span class="sub">· 数据可视化中心</span></span>
+    </div>
+    <div class="scr-right">
+      <a class="scr-cta" href="大屏可视化.html"><span data-icon="chart"></span> 全屏数据大屏</a>
+      <span id="clk"></span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="kpi-strip" id="kpis"></section>
+
+    <section class="scr-grid">
+      <div class="panel col-8"><div class="ph"><span class="dot"></span>近 15 日查验量趋势</div><div class="chart" id="h_trend" data-h="300"></div></div>
+      <div class="panel col-4"><div class="ph"><span class="dot"></span>查验结论构成</div><div class="chart" id="h_donut" data-h="300"></div></div>
+      <div class="panel col-6"><div class="ph"><span class="dot"></span>各收费站查验量排名</div><div class="chart" id="h_station" data-h="280"></div></div>
+      <div class="panel col-6"><div class="ph"><span class="dot"></span>实时风险类型分布</div><div class="chart" id="h_risk" data-h="280"></div></div>
+    </section>
+
+    <section class="entries">
+      <a class="ecard ec1" href="admin/index.html">
+        <div class="ico" data-icon="dashboard"></div>
+        <h3>管理端（PC）</h3>
+        <div class="d">总览仪表盘 · 预约/查验记录 · 智能算法 · 统计分析（22 项报表）</div>
+        <div class="tag">进入 →</div>
+      </a>
+      <a class="ecard ec2" href="audit/index.html">
+        <div class="ico" data-icon="shield"></div>
+        <h3>稽查管理端（PC）</h3>
+        <div class="d">稽查总览 · 多维关联 · 卡方检验 · 双限/北斗/信用/团伙图谱</div>
+        <div class="tag">进入 →</div>
+      </a>
+      <a class="ecard ec3" href="mobile/index.html">
+        <div class="ico" data-icon="phone"></div>
+        <h3>移动端 · 快快绿通车查验端</h3>
+        <div class="d">车辆检查（拍照+AI辅助） · 当班记录 · 交班对账 · 个人中心</div>
+        <div class="tag">进入 →</div>
+      </a>
+    </section>
+
+    <div class="foot">演示数据均为脱敏模拟数据 · 原型用于产品演示与前端联调，非生产环境 · 图表由 ECharts 交互渲染</div>
+  </div>
+
+  <script src="shared/icons.js"></script>
+  <script src="shared/echarts.min.js"></script>
+  <script src="shared/echarts-helper.js"></script>
+  <script src="shared/mock.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = Icon(el.dataset.icon); });
+    function tick() {
+      var d = new Date();
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      var w = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+      document.getElementById('clk').textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' 周' + w + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
+    tick(); setInterval(tick, 1000);
+
+    var ins = M.inspections;
+    var ok = ins.filter(function (i) { return i.checkResult === 1; }).length;
+    var pend = ins.filter(function (i) { return i.checkResult === 2; }).length;
+    var ng = ins.filter(function (i) { return i.checkResult === 0; }).length;
+    var high = ins.filter(function (i) { return i.riskScore >= 70; }).length;
+    var pendingCases = M.auditCases.filter(function (c) { return c.status === '待核查' || c.status === '核查中'; }).length;
+
+    var kpis = [
+      { cls: '', lab: '今日查验量', val: ins.length, unit: '单', delta: '较昨日 +12.4%', ic: 'dashboard' },
+      { cls: 'warn', lab: '合格率', val: (ok / ins.length * 100).toFixed(1), unit: '%', delta: '合格 ' + ok + ' · 待定 ' + pend + ' · 不合格 ' + ng, ic: 'check' },
+      { cls: 'danger', lab: '高风险预警', val: high, unit: '辆', delta: '需重点关注', ic: 'alert' },
+      { cls: 'info', lab: '待核查案件', val: pendingCases, unit: '件', delta: '今日实时新增', ic: 'shield' }
+    ];
+    document.getElementById('kpis').innerHTML = kpis.map(function (k) {
+      return '<div class="kpi ' + k.cls + '"><div class="lab">' + k.lab + '</div>' +
+        '<div class="val">' + k.val + (k.unit ? '<small>' + k.unit + '</small>' : '') + '</div>' +
+        '<div class="delta">' + k.delta + '</div><span class="ic" data-icon="' + k.ic + '"></span></div>';
+    }).join('');
+    document.querySelectorAll('.kpi .ic').forEach(function (el) { el.innerHTML = Icon(el.dataset.icon); });
+
+    // 交互图表（深色大屏主题）
+    ECh.line('h_trend', M.algorithm.trend, M.algorithm.trend.map(function (_, i) { return 'D' + (i + 1); }), { dark: true, color: ECh.C.primary });
+    ECh.pie('h_donut', [
+      { label: '合格', value: ok, color: ECh.C.primary },
+      { label: '待定', value: pend, color: ECh.C.warning },
+      { label: '不合格', value: ng, color: ECh.C.danger }
+    ], { dark: true, centerText: ins.length });
+
+    var rank = M.STATIONS.map(function (s) {
+      return { s: s, c: ins.filter(function (i) { return i.station === s; }).length };
+    }).sort(function (a, b) { return b.c - a.c; });
+    ECh.hbar('h_station', rank.map(function (r) { return (r.s.split('·')[1] || r.s); }), rank.map(function (r) { return r.c; }), { dark: true, color: ECh.C.info });
+
+    var byType = {};
+    M.anomalies.forEach(function (a) { byType[a.type] = (byType[a.type] || 0) + 1; });
+    var riskData = Object.keys(byType).map(function (k, i) {
+      return { label: k, value: byType[k], color: ECh.colors[i % ECh.colors.length] };
+    });
+    ECh.pie('h_risk', riskData, { dark: true, legend: true });
+  </script>
+</body>
+</html>
